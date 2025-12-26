@@ -1,24 +1,25 @@
 import 'package:flutter/material.dart';
-import 'facebook_app/splash_screen.dart';
-import 'facebook_app/login_screen.dart';
-import 'facebook_app/home_screen.dart';
 
-void main() {
-  runApp(MyApp());
-}
+import 'space/app_routes.dart';
+import 'space/screens/screen_zero.dart';
+import 'space/screens/explore_screen.dart';
+import 'space/screens/planet_details_screen.dart';
+
+void main() => runApp(const MyApp());
 
 class MyApp extends StatelessWidget {
-  MyApp({super.key});
+  const MyApp({super.key});
 
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       debugShowCheckedModeBanner: false,
-      initialRoute: SplashScreen.routeName,
+      initialRoute: AppRoutes.screenZero,
       routes: {
-        SplashScreen.routeName: (context) => const SplashScreen(),
-        LoginScreen.routeName: (context) => const LoginScreen(),
-        HomeScreen.routeName: (context) => const HomeScreen(),
+        AppRoutes.screenZero: (_) => const ScreenZero(),
+        AppRoutes.explore: (_) => const ExploreScreen(),
+        AppRoutes.details: (_) => const PlanetDetailsScreen(),
+
       },
     );
   }
